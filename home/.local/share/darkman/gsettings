@@ -1,0 +1,12 @@
+#!/bin/sh
+# Mirror darkman's mode into org.gnome.desktop.interface color-scheme.
+# Browsers and most Electron apps already follow the portal (which
+# darkman serves); this covers apps that read dconf directly instead,
+# e.g. libadwaita/GTK4 and some older Electron builds.
+set -eu
+
+case "${1:-}" in
+    light) gsettings set org.gnome.desktop.interface color-scheme default ;;
+    dark)  gsettings set org.gnome.desktop.interface color-scheme prefer-dark ;;
+    *)     echo "usage: $0 <light|dark>" >&2; exit 2 ;;
+esac

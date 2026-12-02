@@ -1,0 +1,7 @@
+# Copy to ~/.config/otium/cfg.local.yml and fill in. Overrides cfg.yml; never committed.
+location:   # for sunrise/sunset: wallpaper frames and light/dark mode
+  lat: 51.5
+  lng: -0.1
+git:
+  name: Ada Lovelace
+  email: ada@example.com

@@ -1,0 +1,14 @@
+[environment]
+python-version = "3.14"
+root = ["./"]
+
+[rules]
+all = "error"
+import-not-found = "ignore"
+
+[src]
+include = ["seasons", "tests"]
+exclude = ["seasons/templates"]
+
+[terminal]
+output-format = "concise"

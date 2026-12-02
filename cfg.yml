@@ -1,0 +1,12 @@
+# Product defaults. Per-machine values (location, git identity) live in ~/.config/otium/cfg.local.yml.
+season: null  # spring | summer | fall | winter pins the season; null follows the date
+wallpapers:   # dynamic sets from seasons/wallpapers.toml, one per day
+  spring: [firewatch-mountains]
+  summer: [firewatch-mountains]
+  fall: [minimalist-mountains, anime, dome]
+  winter: [cerro-torre-4, snowy-valley, bogota-nevada]
+fonts:
+  display: Fraunces
+  ui: Space Grotesk
+  mono: Fira Code
+  emoji: Twemoji
