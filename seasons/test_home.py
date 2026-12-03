@@ -9,6 +9,7 @@ CONFIG = Config(
     wallpapers={},
     fonts={"display": "D", "ui": "U", "mono": "M", "emoji": "E"},
     git={"name": "n", "email": "e@x"},
+    openclaw={"version": "1", "gateway": "g"},
 )
 
 

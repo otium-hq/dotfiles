@@ -23,6 +23,8 @@ def test_load_config_merges_local_over_repo() -> None:
     assert set(config.wallpapers) == set(Season)
     assert config.git.email == "ada@example.com"
     assert config.location.lat == 51.5
+    assert config.openclaw.version == "2026.12.1"
+    assert config.openclaw.gateway == "openclaw.example.com"
 
 
 def test_load_config_fails_without_local(tmp_path: Path) -> None:

@@ -2,6 +2,7 @@
 # OTIUM laptop: packages, fonts, the theme engine, then home/ into $HOME.
 #   ./install.sh        everything (Arch: pacman + yay)
 #   ./install.sh link   only link home/ and render its templates; touches nothing outside $HOME
+#   ./install.sh node   only the OpenClaw node service
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
@@ -55,8 +56,21 @@ services() {
   "$HOME/.local/bin/theme-apply"
 }
 
+# OpenClaw node: the gateway's engineer agent runs commands in local repos. Needs OPENCLAW_GATEWAY_TOKEN.
+openclaw_node() {
+  local version gateway
+  read -r version gateway < <(uv run --quiet --project "$DOTFILES" python -c "
+from pathlib import Path
+from seasons.config import load_config
+c = load_config(Path('$DOTFILES/cfg.yml'), Path.home() / '.config/otium/cfg.local.yml').openclaw
+print(c.version, c.gateway)")
+  npm install -g "openclaw@$version"
+  openclaw node install --host "$gateway" --port 443 --tls --display-name laptop --auth-from-env --force
+}
+
 case "${1:-all}" in
   link) link ;;
-  all) packages && fonts && engine && link && services ;;
-  *) echo "usage: $0 [all|link]" >&2 && exit 2 ;;
+  node) openclaw_node ;;
+  all) packages && fonts && engine && link && services && openclaw_node ;;
+  *) echo "usage: $0 [all|link|node]" >&2 && exit 2 ;;
 esac

@@ -25,12 +25,20 @@ class Git(BaseModel):  # noqa: D101
     email: str
 
 
+class OpenClaw(BaseModel):
+    """CLI version for the laptop node and the gateway host it connects to."""
+
+    version: str
+    gateway: str
+
+
 class Config(BaseModel):  # noqa: D101
     location: Location
     season: Season | None
     wallpapers: dict[Season, list[str]]
     fonts: Fonts
     git: Git
+    openclaw: OpenClaw
 
 
 def _merge(base: dict[str, object], over: dict[str, object]) -> dict[str, object]:

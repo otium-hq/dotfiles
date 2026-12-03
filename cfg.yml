@@ -10,3 +10,5 @@ fonts:
   ui: Space Grotesk
   mono: Fira Code
   emoji: Twemoji
+openclaw:     # laptop node for the gateway's engineer agent; gateway host goes in cfg.local.yml
+  version: 2026.12.1
