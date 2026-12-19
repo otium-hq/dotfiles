@@ -1,5 +1,15 @@
 from seasons.almanac import Mode, Season
 from seasons.palette import Colors, load_palette
+import pytest
+from seasons.theme import Theme
+
+
+@pytest.fixture
+def winter_light() -> Theme:
+    """Winter palette in light mode."""
+    return Theme(
+        season=Season.WINTER, mode=Mode.LIGHT, palette=load_palette(Season.WINTER)
+    )
 
 
 def _luminance(hex_color: str) -> float:

@@ -16,6 +16,16 @@ from seasons.targets import (
     write_qutebrowser,
 )
 from seasons.theme import Theme
+from seasons.almanac import Mode, Season
+from seasons.palette import load_palette
+
+
+@pytest.fixture
+def winter_light() -> Theme:
+    """Winter palette in light mode."""
+    return Theme(
+        season=Season.WINTER, mode=Mode.LIGHT, palette=load_palette(Season.WINTER)
+    )
 
 
 def test_apply_ghostty_writes_paper_background(

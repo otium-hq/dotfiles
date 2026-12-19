@@ -3,6 +3,17 @@ from pathlib import Path
 
 from seasons.browsers import apply_chromium, apply_firefox
 from seasons.theme import Theme
+import pytest
+from seasons.almanac import Mode, Season
+from seasons.palette import load_palette
+
+
+@pytest.fixture
+def winter_light() -> Theme:
+    """Winter palette in light mode."""
+    return Theme(
+        season=Season.WINTER, mode=Mode.LIGHT, palette=load_palette(Season.WINTER)
+    )
 
 
 def test_apply_firefox_themes_dev_edition_profiles_only(
