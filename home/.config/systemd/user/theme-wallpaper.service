@@ -1,0 +1,6 @@
+[Unit]
+Description=Sun-synced seasonal wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/theme-apply wallpaper

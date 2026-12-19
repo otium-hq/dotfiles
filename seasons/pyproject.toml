@@ -1,0 +1,24 @@
+[project]
+name = "seasons"
+version = "1.0.0"
+description = "OTIUM's seasons: palettes, sun-synced wallpapers and the almanac, applied to your apps."
+readme = "readme.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+theme-apply = "seasons.main:main"
+fetch-wallpaper = "seasons.fetch_wallpaper:main"
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11"]
+build-backend = "uv_build"
+
+[tool.deptry]
+known_first_party = ["seasons"]
+
+# Reason: the colocated tests import pytest, which the dotfiles project installs for development
+[tool.deptry.per_rule_ignores]
+DEP003 = ["pytest"]

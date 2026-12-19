@@ -1,0 +1,81 @@
+# Wallpaper sets. `frames` lists [solar hour, frame] — 06:00 is sunrise and
+# 18:00 sunset whatever the date, so each frame tracks the real sky. A frame
+# shows from its hour until the next one. `hourly` sets have 24 frames named
+# 0..23 and are used one per solar hour.
+# Downloaded sets live in ~/.local/share/wallpapers/<name>; get them with
+# `fetch-wallpaper <dynamicwallpaper.club url>`.
+
+[minimalist-mountains]
+source = "https://dynamicwallpaper.club/wallpaper/cat0kn4fa8"
+frames = [
+  [0.0, 1],    # deep night
+  [5.5, 2],    # first light
+  [8.0, 3],    # morning
+  [10.5, 4],   # midday blue
+  [15.0, 5],   # warm afternoon
+  [17.0, 0],   # peach sunset
+  [18.25, 6],  # mauve dusk
+  [19.5, 7],   # navy night
+]
+
+[anime]
+source = "https://dynamicwallpaper.club/wallpaper/atpqs5yl7x8"
+frames = [
+  [0.0, 1],    # night
+  [6.0, 2],    # maples in daylight
+  [16.5, 0],   # golden hour
+  [18.5, 3],   # lamps lit
+]
+
+[dome]
+source = "https://dynamicwallpaper.club/wallpaper/3mj0fahqhsv"
+frames = [
+  [6.0, 0],    # day
+  [18.0, 1],   # night
+]
+
+[cerro-torre-4]
+source = "https://dynamicwallpaper.club/wallpaper/8ayok6tvf6v"
+frames = [
+  [0.0, 6],    # deep night
+  [7.0, 1],    # first light
+  [11.0, 2],   # morning
+  [16.0, 3],   # bright afternoon
+  [17.0, 0],   # golden hour
+  [21.0, 4],   # dusk blue
+  [22.5, 5],   # night
+]
+
+[snowy-valley]
+source = "https://dynamicwallpaper.club/wallpaper/hga49wnvt7n"
+frames = [
+  [0.0, 1],    # night
+  [1.5, 2],    # late night
+  [3.0, 3],    # pre-dawn
+  [4.5, 4],    # dawn
+  [6.0, 5],    # first light
+  [7.5, 6],    # morning
+  [9.0, 7],    # mid-morning
+  [10.5, 8],   # late morning
+  [12.0, 9],   # noon
+  [13.5, 10],  # early afternoon
+  [15.0, 0],   # warm afternoon
+  [16.5, 11],  # late afternoon
+  [18.0, 12],  # sunset glow
+  [19.5, 13],  # dusk
+  [21.0, 14],  # twilight
+  [22.5, 15],  # night
+]
+
+[bogota-nevada]
+source = "https://dynamicwallpaper.club/wallpaper/10opfdcpyehq"
+frames = [
+  [0.0, 1],    # night
+  [6.0, 0],    # day
+  [17.5, 2],   # dusk
+  [19.5, 1],   # night
+]
+
+[firewatch-mountains]
+dir = "/usr/share/dynamic-wallpaper/images/mountains"
+hourly = true

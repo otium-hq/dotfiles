@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Repaint the wallpaper whenever the X screen layout changes (xrandr, hotplug).
+# Started by i3; exits with the X session.
+xev -root -event randr | while read -r line; do
+  [[ $line == RRScreenChangeNotify* ]] || continue
+  while read -r -t 0.5 _; do :; done  # one xrandr call fires a burst of events
+  theme-apply repaint
+done

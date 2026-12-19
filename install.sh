@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# OTIUM laptop: packages, fonts, the theme engine, then home/ into $HOME.
+#   ./install.sh        everything (Arch: pacman + yay)
+#   ./install.sh link   only link home/ and render its templates; touches nothing outside $HOME
+#   ./install.sh node   only the OpenClaw node service
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+FONTS_URL="https://github.com/google/fonts/raw/main/ofl"
+PACKAGES=(
+  i3lock xss-lock picom ghostty rofi rofi-emoji feh redshift darkman xorg-xrandr xorg-xev
+  network-manager-applet zsh tmux vim gomuks jellyfin-mpv-shim mpv-shim-default-shaders git uv libheif imagemagick
+  firefox-developer-edition chromium qutebrowser khal vdirsyncer khard
+)
+AUR_PACKAGES=(i3-gaps-rounded-git ttf-twemoji iamb-bin jftui jfsh)
+
+packages() {
+  sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
+  yay -S --needed --noconfirm "${AUR_PACKAGES[@]}"
+  [[ -d "$HOME/.oh-my-zsh" ]] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+}
+
+fonts() {
+  local dir="$HOME/.local/share/fonts/otium"
+  mkdir -p "$dir"
+  for file in "fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf" "fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf" \
+    "exo2/Exo2[wght].ttf" "exo2/Exo2-Italic[wght].ttf" "firacode/FiraCode[wght].ttf"; do
+    local url="$FONTS_URL/${file//\[/%5B}"
+    curl -fsSL -o "$dir/$(basename "$file")" "${url//\]/%5D}"
+  done
+  fc-cache -f
+}
+
+engine() {
+  # --force: replaces a theme-apply that some other install put in ~/.local/bin
+  uv tool install --force --editable "$DOTFILES/seasons"
+}
+
+# Symlink every file under home/ except *.tmpl; a real file in the way is kept under ~/.local/state/otium/pre-otium (not next to it: darkman runs every file in its scripts dir).
+link() {
+  local source target backup
+  while IFS= read -r -d '' source; do
+    target="$HOME/${source#"$DOTFILES/home/"}"
+    mkdir -p "$(dirname "$target")"
+    if [[ -e "$target" && ! -L "$target" ]]; then
+      backup="$HOME/.local/state/otium/pre-otium/${source#"$DOTFILES/home/"}"
+      mkdir -p "$(dirname "$backup")"
+      mv "$target" "$backup"
+    fi
+    ln -sfn "$source" "$target"
+  done < <(find "$DOTFILES/home" -type f ! -name '*.tmpl' -print0)
+  uv run --quiet --project "$DOTFILES" python "$DOTFILES/otium_home.py"
+}
+
+services() {
+  systemctl --user daemon-reload
+  systemctl --user enable --now darkman.service theme-wallpaper.timer
+  "$HOME/.local/bin/theme-apply"
+}
+
+# OpenClaw node: the gateway's engineer agent runs commands in local repos, and the CLI talks to the same gateway.
+openclaw_node() {
+  local version gateway
+  [ -n "${OPENCLAW_GATEWAY_TOKEN:-}" ] || { echo "OPENCLAW_GATEWAY_TOKEN is unset or empty; export it first" >&2; return 1; }
+  read -r version gateway < <(uv run --quiet --project "$DOTFILES" python "$DOTFILES/otium_home.py" openclaw)
+  npm install -g "openclaw@$version"
+  openclaw node install --host "$gateway" --port 443 --tls --display-name laptop --auth-from-env --force
+  openclaw config set gateway.mode remote
+  openclaw config set gateway.remote.url "wss://$gateway"
+}
+
+case "${1:-all}" in
+  link) link ;;
+  node) openclaw_node ;;
+  all) packages && fonts && engine && link && services && openclaw_node ;;
+  *) echo "usage: $0 [all|link|node]" >&2 && exit 2 ;;
+esac

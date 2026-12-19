@@ -1,0 +1,29 @@
+# hastty configuration
+#
+# The URL and token can (and preferably should) also be provided via
+# HA_URL / HA_TOKEN environment variables, or a local .env file, to avoid
+# storing the token in plain text here.
+
+homeassistant:
+  url: "http://homeassistant.local:8123"
+  token: ""          # Long-Lived Access Token (HA profile > Security)
+  verify_ssl: true
+  # If you have more than one Lovelace dashboard and want hastty to mirror
+  # all of them (not just your default one), set this to true.
+  include_extra_dashboards: false
+
+# Global keyboard shortcuts: available from any view, to trigger a command
+# directly (scene, script, automation...) without navigating to the entity
+# in the table first.
+keybindings:
+  - key: "g"
+    description: "Good night (scene)"
+    service: "scene.turn_on"
+    target:
+      entity_id: scene.good_night
+
+  - key: "a"
+    description: "Turn everything off (script)"
+    service: "script.turn_on"
+    target:
+      entity_id: script.turn_everything_off

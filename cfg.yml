@@ -1,0 +1,8 @@
+# Product defaults. Per-machine values (location, git identity) live in ~/.config/otium/cfg.local.yml.
+fonts:
+  display: Fraunces
+  ui: Exo 2
+  mono: Fira Code
+  emoji: Twemoji
+openclaw:     # laptop node for the gateway's engineer agent; gateway host goes in cfg.local.yml
+  version: 2026.12.1

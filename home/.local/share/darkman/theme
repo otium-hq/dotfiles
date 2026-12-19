@@ -1,0 +1,3 @@
+#!/bin/sh
+# Re-render every seasonal target for the new mode.
+exec "$HOME/.local/bin/theme-apply" "$1"

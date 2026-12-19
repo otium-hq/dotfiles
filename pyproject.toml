@@ -1,0 +1,52 @@
+[project]
+name = "dotfiles"
+version = "1.0.0-beta"
+requires-python = "==3.14.3"
+dependencies = ["seasons", "pydantic>=2.14.4", "pyyaml>=6.0.4"]
+
+# Reason: dotfiles itself isn't a package; it installs the seasons package from its own subdirectory
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+seasons = { path = "seasons", editable = true }
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "black[d]>=26.10.1",
+    "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "pip-audit>=2.10.1",
+    "pytest-cov>=7.1.0",
+    "deptry>=0.25.1",
+    "pip>=26.3",
+    "ty>=1.0.0",
+    "types-pyyaml>=6.0.12.20261122",
+    "shellcheck-py>=0.11.0.1",
+]
+
+[tool.poe.tasks]
+depcheck = { cmd = "deptry .", cwd = "seasons" }
+format = "black ."
+lint = "ruff check"
+shellcheck = "bash -c 'shellcheck install.sh home/.local/bin/* home/.local/share/darkman/*'"
+typecheck = "ty check"
+audit-src = "bandit -r seasons otium_home.py -x seasons/.venv -s B101,B404,B603,B607"
+audit-packages = "pip-audit"
+security = ["audit-src", "audit-packages"]
+checks = ["depcheck", "format", "lint", "shellcheck", "typecheck", "security"]
+unit = "pytest -vv seasons"
+integration = "pytest -vv tests"
+cover = "pytest -vv --cov=seasons --cov=otium_home seasons tests"
+review = "claude 'run code-reviewer agent against diff for quality and elegance'"
+commit = "bash -c 'uv run poe checks && uv run poe cover && uv run poe review && git add -A && git cz && git push'"
+
+[tool.coverage.run]
+omit = ["*/test_*.py", "tests/*"]
+
+
+# Reason: otium_home.py sits at the repo root, outside any package
+[tool.pytest.ini_options]
+pythonpath = ["."]

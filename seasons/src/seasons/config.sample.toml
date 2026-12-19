@@ -1,0 +1,19 @@
+# seasons config: copy to ~/.config/seasons/config.toml and edit.
+
+# Apps to theme. Each writes only its own file or a marked block; drop any you don't use.
+targets = ["ghostty", "rofi", "i3lock", "firefox", "chromium", "claude", "qutebrowser"]
+
+# Pin a season (spring | summer | fall | winter); leave it out to follow the date.
+# season = "winter"
+
+# Where you are. The sun's position picks the wallpaper frame; a negative lat flips the season.
+[location]
+lat = 48.86
+lng = 2.35
+
+# Wallpaper sets from wallpapers.toml, one per day in rotation. Fetch them with fetch-wallpaper.
+[wallpapers]
+spring = ["firewatch-mountains"]
+summer = ["firewatch-mountains"]
+fall = ["minimalist-mountains", "anime", "dome"]
+winter = ["cerro-torre-4", "snowy-valley", "bogota-nevada"]

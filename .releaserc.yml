@@ -1,0 +1,23 @@
+branches:
+  - main
+  - name: beta
+    prerelease: true
+tagFormat: "v${version}"
+plugins:
+  - - "@semantic-release/commit-analyzer"
+    - parserOpts:
+        headerPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?: (.*)$'
+        breakingHeaderPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?!: (.*)$'
+        headerCorrespondence: [type, scope, subject]
+  - - "@semantic-release/release-notes-generator"
+    - parserOpts:
+        headerPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?: (.*)$'
+        breakingHeaderPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?!: (.*)$'
+        headerCorrespondence: [type, scope, subject]
+  - - "@semantic-release/gitlab"
+    - useJobToken: true
+      assets:
+        - path: seasons-spec.json
+          label: Seasons spec JSON
+          type: other
+          url: https://gitlab.com/otium-hq/dotfiles/-/jobs/artifacts/${nextRelease.gitHead}/raw/seasons-spec.json?job=release
