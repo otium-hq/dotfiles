@@ -55,7 +55,7 @@ engine -d-> feh: sun-synced frame
 actor user
 participant install.sh
 participant home as "home/"
-participant engine as "theme-apply"
+participant otium_home as "otium_home.py"
 participant HOME as "$HOME"
 
 user -> install.sh: link
