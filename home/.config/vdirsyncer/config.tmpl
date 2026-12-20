@@ -1,3 +1,4 @@
+# Rendered from cfg.yml and cfg.local.yml by `install.sh link`; the password stays a reference to ~/.secrets.env.
 [general]
 status_path = "~/.local/share/vdirsyncer/status/"
 
@@ -14,9 +15,9 @@ fileext = ".ics"
 
 [storage personal_remote]
 type = "caldav"
-url = "https://radicale.juno.casa/joe/"
-username = "joe"
-password.fetch = ["command", "sh", "-c", "set -a; . \"$HOME/.secrets.env\"; set +a; printf %s \"$LIFE_OWNER_PASSWORD\""]
+url = "https://radicale.$home_domain/$home_owner/"
+username = "$home_owner"
+password.fetch = ["command", "sh", "-c", "set -a; . \"$$HOME/.secrets.env\"; set +a; printf %s \"$$LIFE_OWNER_PASSWORD\""]
 
 [pair contacts]
 a = "contacts_local"
@@ -31,6 +32,6 @@ fileext = ".vcf"
 
 [storage contacts_remote]
 type = "carddav"
-url = "https://radicale.juno.casa/joe/contacts/"
-username = "joe"
-password.fetch = ["command", "sh", "-c", "set -a; . \"$HOME/.secrets.env\"; set +a; printf %s \"$LIFE_OWNER_PASSWORD\""]
+url = "https://radicale.$home_domain/$home_owner/contacts/"
+username = "$home_owner"
+password.fetch = ["command", "sh", "-c", "set -a; . \"$$HOME/.secrets.env\"; set +a; printf %s \"$$LIFE_OWNER_PASSWORD\""]

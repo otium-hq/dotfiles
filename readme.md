@@ -17,7 +17,7 @@ git clone git@gitlab.com:otium-hq/dotfiles.git ~/otium-hq/dotfiles
 ~/otium-hq/dotfiles/install.sh node   # OpenClaw node + CLI, so `openclaw agent --agent engineer` works here
 ```
 
-Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location, git identity) go in `~/.config/otium/cfg.local.yml`; copy `cfg.local.sample.yml`. `install.sh link` renders the seasons engine's own config, `~/.config/seasons/config.toml` (location, enabled targets, wallpapers, optional season pin), from `home/.config/seasons/config.toml.tmpl`. Secrets go in `~/.secrets.env`; `template-secrets.env` lists their names. Your own shell env and aliases go in `~/.zshrc.local`, which `.zshrc` sources; Open Design's agent list goes in `~/.open-design/agents.local.json`.
+Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location, git identity, your home server's name, domain and owner) go in `~/.config/otium/cfg.local.yml`; copy `cfg.local.sample.yml`. `install.sh link` renders the seasons engine's own config, `~/.config/seasons/config.toml` (location, enabled targets, wallpapers, optional season pin), from `home/.config/seasons/config.toml.tmpl`. Secrets go in `~/.secrets.env`; `template-secrets.env` lists their names. Your own shell env and aliases go in `~/.zshrc.local`, which `.zshrc` sources; Open Design's agent list goes in `~/.open-design/agents.local.json`.
 
 ## Diagrams
 

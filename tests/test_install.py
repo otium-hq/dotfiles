@@ -65,6 +65,20 @@ def test_link_writes_a_seasons_config_the_package_loads(tmp_path: Path) -> None:
     assert set(settings.targets) == set(TARGETS)
 
 
+def test_link_renders_home_hosts_but_never_a_secret(tmp_path: Path) -> None:
+    """Link fills the home's hosts into vdirsyncer's config but leaves the password as a shell reference."""
+    # Arrange
+    home = tmp_path
+
+    # Act
+    _link(home)
+
+    # Assert
+    config = (home / ".config/vdirsyncer/config").read_text()
+    assert 'url = "https://radicale.example.com/ada/"' in config
+    assert "$LIFE_OWNER_PASSWORD" in config
+
+
 def test_link_keeps_a_real_file_in_the_way(tmp_path: Path) -> None:
     """Link moves a real file aside instead of overwriting it."""
     # Arrange

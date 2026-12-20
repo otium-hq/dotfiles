@@ -1,11 +1,11 @@
-# Paperless-ngx CLI configuration
+# Rendered from cfg.yml and cfg.local.yml by `install.sh link`; the token comes from the environment.
 # https://github.com/marcelbrueckner/paperless-ngx-cli
 
 [accounts]
 current = "default"
 
 [accounts.default]
-host = "https://paperless.juno.casa"
-user = "joe"
+host = "https://paperless.$home_domain"
+user = "$home_owner"
 token = "$PNGX_TOKEN"
 alias = "default"

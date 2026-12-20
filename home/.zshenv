@@ -8,8 +8,8 @@ if [ -f "$HOME/.secrets.env" ]; then
   set +a
 fi
 
-# Home Assistant CLI: server is config, the token reuses the secret's shell name
-export HASS_SERVER="https://ha.juno.casa"
+# Home Assistant CLI: the server comes from cfg.local.yml (shell.zsh), the token reuses the secret's shell name
+[ -f "$HOME/.config/otium/shell.zsh" ] && . "$HOME/.config/otium/shell.zsh"
 export HASS_TOKEN="$HOME_ASSISTANT_TOKEN"
 
 # hastty reads HA_URL/HA_TOKEN; alias to the hass-cli names above

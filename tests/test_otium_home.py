@@ -17,6 +17,7 @@ CONFIG = Config(
         "userid": "u",
         "deviceid": "abcdef0",
     },
+    home={"name": "h", "domain": "h.example", "owner": "o"},
 )
 
 
@@ -35,6 +36,7 @@ def test_load_config_merges_local_over_repo() -> None:
     assert config.openclaw.version == "2026.12.1"
     assert config.openclaw.gateway == "openclaw.example.com"
     assert config.jellyfin.server == "https://jellyfin.example.com"
+    assert config.home.domain == "example.com"
 
 
 def test_load_config_fails_without_local(tmp_path: Path) -> None:

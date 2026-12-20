@@ -7,6 +7,10 @@ git:
   email: ada@example.com
 openclaw:
   gateway: openclaw.example.com
+home:       # the home server: every service at <service>.<domain>, one owner account in each
+  name: engine
+  domain: example.com
+  owner: ada
 jellyfin:   # terminal clients (jftui, jellyfin-mpv-shim); deviceid is up to 7 chars
   server: https://jellyfin.example.com
   userid: "00000000000000000000000000000000"

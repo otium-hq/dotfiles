@@ -1,6 +1,0 @@
-[profiles.juno]
-user_id = "@joe:juno.casa"
-url = "https://matrix.juno.casa"
-
-[settings]
-ignorecase = true
