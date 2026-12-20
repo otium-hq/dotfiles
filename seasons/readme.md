@@ -18,7 +18,7 @@ curl -fsSL "https://gitlab.com/otium-hq/dotfiles/-/raw/<tag>/seasons/src/seasons
 ## Use
 
 ```sh
-theme-apply                 # theme every enabled target for now
+theme-apply                 # theme every enabled target for the current season and mode
 theme-apply dark|light      # force a mode
 theme-apply wallpaper       # set the current frame (run it from a timer)
 theme-apply status [--json]

@@ -47,7 +47,7 @@ command -v terraform >/dev/null && complete -o nospace -C "$(command -v terrafor
 [[ -f ~/.sway-complete.zsh ]] && source ~/.sway-complete.zsh
 [[ -f ~/.cache/@asyncapi/cli/autocomplete/zsh_setup ]] && source ~/.cache/@asyncapi/cli/autocomplete/zsh_setup
 
-# OTIUM agent sessions (restored from ~/.zshrc.pre-otium)
+# OTIUM agent sessions
 alias devops='openclaw tui agent:engineer:dashboard:f5c88aa7-d1ac-4baa-bbd2-9d9ef9657416'
 alias android='openclaw tui agent:engineer:dashboard:3d310a31-3120-4dfa-9045-b3cfddc8ae8b'
 alias aieng='openclaw tui agent:engineer:dashboard:4353fe19-1662-4e82-8de4-db1f2496a683'

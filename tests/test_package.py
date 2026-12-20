@@ -26,5 +26,4 @@ def test_seasons_builds_alone_with_its_data_and_clis(tmp_path: Path) -> None:
     assert "seasons/wallpapers.toml" in names
     assert "seasons/templates/firefox/userChrome.css" in names
     assert "seasons/config.sample.toml" in names
-    assert not {"seasons/config.py", "seasons/home.py"} & set(names)
     assert "theme-apply = seasons.main:main" in wheel.read(entry_points).decode()

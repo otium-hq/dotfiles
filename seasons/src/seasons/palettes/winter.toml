@@ -3,9 +3,6 @@
 
 [meta]
 name = "Nord"
-wallpapers = ["cerro-torre-4", "snowy-valley", "bogota-nevada"]  # one per day, see wallpapers.toml
-dark_name = "Nord"
-light_name = "Polar"
 
 [dark]  # Nord
 bg      = "#2e3440"  # nord0

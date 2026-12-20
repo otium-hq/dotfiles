@@ -24,7 +24,7 @@ Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location,
 ```plantuml
 rectangle config as "seasons/config.toml"
 rectangle darkman
-rectangle timer as "wallpaper.timer"
+rectangle timer as "theme-wallpaper.timer"
 rectangle engine as "theme-apply" {
     rectangle season
     rectangle mode

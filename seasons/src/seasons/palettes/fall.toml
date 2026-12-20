@@ -3,9 +3,6 @@
 
 [meta]
 name = "Kanagawa"
-wallpapers = ["minimalist-mountains", "anime", "dome"]  # one per day, see wallpapers.toml
-dark_name = "Kanagawa Wave"
-light_name = "Kanagawa Lotus"
 
 [dark]  # Wave
 bg      = "#1f1f28"  # sumiInk3

@@ -3,7 +3,7 @@
 Reads ~/.config/seasons/config.toml (copy config.sample.toml from this package).
 
 theme-apply [dark|light]   render every target; mode defaults to `darkman get`
-theme-apply wallpaper      set the sun-synced frame (wallpaper.timer); re-applies all on a new season
+theme-apply wallpaper      set the sun-synced frame (theme-wallpaper.timer); re-applies all on a new season
 theme-apply repaint        re-set the current frame even if unchanged (after xrandr changes)
 theme-apply status         print season, mode, sun times and current frame
 theme-apply status --json   the same facts as JSON
