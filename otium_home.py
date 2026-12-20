@@ -92,6 +92,9 @@ def render_home(config: Config, source: Path, home: Path) -> None:
     values = {**os.environ, **template_values(config)}
     for template in source.rglob(f"*{SUFFIX}"):
         target = home / template.relative_to(source).with_suffix("")
+        # Reason: writing through a symlink here would change the file it points at, such as the repo's copy
+        if target.is_symlink():
+            target.unlink()
         write_in_place(target, render(template, values))
 
 

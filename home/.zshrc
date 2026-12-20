@@ -15,10 +15,6 @@ export BROWSER=firefox-developer-edition
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 export OPENSSL_LIB_DIR=/usr/lib
 export PIPENV_VENV_IN_PROJECT=1
-export LANGSMITH_TRACING=true
-export LANGSMITH_ENDPOINT="https://api.smith.langchain.com"
-export LANGSMITH_PROJECT="fullstack-energy"
-export PLAID_ENV=production
 
 # oh-my-zsh, with the OTIUM prompt from ~/.config/zsh/themes
 export ZSH="$HOME/.oh-my-zsh"
@@ -47,11 +43,5 @@ command -v terraform >/dev/null && complete -o nospace -C "$(command -v terrafor
 [[ -f ~/.sway-complete.zsh ]] && source ~/.sway-complete.zsh
 [[ -f ~/.cache/@asyncapi/cli/autocomplete/zsh_setup ]] && source ~/.cache/@asyncapi/cli/autocomplete/zsh_setup
 
-# OTIUM agent sessions
-alias devops='openclaw tui agent:engineer:dashboard:f5c88aa7-d1ac-4baa-bbd2-9d9ef9657416'
-alias android='openclaw tui agent:engineer:dashboard:3d310a31-3120-4dfa-9045-b3cfddc8ae8b'
-alias aieng='openclaw tui agent:engineer:dashboard:4353fe19-1662-4e82-8de4-db1f2496a683'
-alias backend='openclaw tui agent:engineer:dashboard:0ecba8b5-ddf5-4cf0-b13b-96fa5a326daf'
-alias embedded='openclaw tui agent:engineer:dashboard:65b307ad-e1c6-4699-931c-3628052daffc'
-alias architect='openclaw tui agent:engineer:main'
-alias oseng='openclaw tui agent:engineer:dashboard:8896bdf0-5724-462a-81c4-0d58a5dfc333'
+# This machine's own env and aliases (agent sessions, other projects' settings); never committed
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

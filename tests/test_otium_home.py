@@ -64,6 +64,26 @@ def test_render_home_fills_templates_and_drops_suffix(tmp_path: Path) -> None:
     assert not (home / ".vimrc").exists()
 
 
+def test_render_home_replaces_a_symlink_at_the_target(tmp_path: Path) -> None:
+    """Render home swaps a symlink at a template's target for the rendered file, leaving the link's file alone."""
+    # Arrange
+    source, home = tmp_path / "repo", tmp_path / "home"
+    (source / ".config/ntfy").mkdir(parents=True)
+    (source / ".config/ntfy/client.yml.tmpl").write_text("lat: $lat\n")
+    linked = tmp_path / "linked.yml"
+    (home / ".config/ntfy").mkdir(parents=True)
+    (home / ".config/ntfy/client.yml").symlink_to(linked)
+
+    # Act
+    render_home(CONFIG, source, home)
+
+    # Assert
+    target = home / ".config/ntfy/client.yml"
+    assert not target.is_symlink()
+    assert target.read_text() == "lat: 1.5\n"
+    assert not linked.exists()
+
+
 def test_render_home_fills_config_and_secret_values(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
