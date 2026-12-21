@@ -1,0 +1,15 @@
+#!/bin/sh
+# vol up|down|mute — change the volume of the output that is actually playing
+# (monitor speakers, Bluetooth headset, laptop...), not just the default sink.
+# PulseAudio can route an app to a sink other than the default, so follow the
+# newest playing stream's sink; with nothing playing, use the default sink.
+sink=$(pactl list short sink-inputs | awk 'END { print $2 }')
+[ -n "$sink" ] || sink=@DEFAULT_SINK@
+case "$1" in
+  up)   pactl set-sink-mute "$sink" 0
+        cur=$(pactl get-sink-volume "$sink" | grep -o '[0-9]*%' | head -1 | tr -d %)
+        if [ "${cur:-0}" -ge 95 ]; then pactl set-sink-volume "$sink" 100%; else pactl set-sink-volume "$sink" +5%; fi ;;
+  down) pactl set-sink-volume "$sink" -5% ;;
+  mute) pactl set-sink-mute "$sink" toggle ;;
+  *)    echo "usage: vol up|down|mute" >&2; exit 2 ;;
+esac
