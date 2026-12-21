@@ -24,8 +24,8 @@ def _link(home: Path) -> None:
     subprocess.run(["bash", str(REPO / "install.sh"), "link"], env=env, check=True)
 
 
-def test_link_symlinks_home_files(tmp_path: Path) -> None:
-    """Link symlinks home files into $HOME."""
+def test_link_copies_home_files_with_their_modes(tmp_path: Path) -> None:
+    """Link copies home files into $HOME, scripts still executable, so none point into the checkout."""
     # Arrange
     home = tmp_path
 
@@ -33,7 +33,27 @@ def test_link_symlinks_home_files(tmp_path: Path) -> None:
     _link(home)
 
     # Assert
-    assert (home / ".config/i3/config").resolve() == REPO / "home/.config/i3/config"
+    config = home / ".config/i3/config"
+    assert not config.is_symlink()
+    assert config.read_bytes() == (REPO / "home/.config/i3/config").read_bytes()
+    assert os.access(home / ".local/bin/vol", os.X_OK)
+    assert not os.access(config, os.X_OK)
+
+
+def test_link_replaces_an_old_symlink_without_writing_through(tmp_path: Path) -> None:
+    """Link swaps a symlink from an earlier install for a copy and leaves its target alone."""
+    # Arrange
+    old = tmp_path / "old-checkout/.zshrc"
+    old.parent.mkdir()
+    old.write_text("old\n")
+    (tmp_path / ".zshrc").symlink_to(old)
+
+    # Act
+    _link(tmp_path)
+
+    # Assert
+    assert not (tmp_path / ".zshrc").is_symlink()
+    assert old.read_text() == "old\n"
 
 
 def test_link_renders_templates_from_cfg(tmp_path: Path) -> None:
@@ -80,9 +100,13 @@ def test_link_renders_home_hosts_but_never_a_secret(tmp_path: Path) -> None:
 
 
 def test_link_keeps_a_real_file_in_the_way(tmp_path: Path) -> None:
-    """Link moves a real file aside instead of overwriting it."""
+    """Link moves a real file aside once; a rerun over a changed copy never overwrites that backup."""
     # Arrange
     (tmp_path / ".zshrc").write_text("export TOKEN=mine\n")
+    _link(tmp_path)
+    # Reason: replace, don't write through; were ~/.zshrc a symlink, writing would land in the repo's .zshrc
+    (tmp_path / ".zshrc").unlink()
+    (tmp_path / ".zshrc").write_text("an older OTIUM copy\n")
 
     # Act
     _link(tmp_path)
@@ -90,7 +114,19 @@ def test_link_keeps_a_real_file_in_the_way(tmp_path: Path) -> None:
     # Assert
     backup = tmp_path / ".local/state/otium/pre-otium/.zshrc"
     assert backup.read_text() == "export TOKEN=mine\n"
-    assert (tmp_path / ".zshrc").is_symlink()
+    assert (tmp_path / ".zshrc").read_bytes() == (REPO / "home/.zshrc").read_bytes()
+
+
+def test_link_rerun_backs_up_nothing(tmp_path: Path) -> None:
+    """A rerun recognizes its own copies and leaves pre-otium alone."""
+    # Arrange
+    _link(tmp_path)
+
+    # Act
+    _link(tmp_path)
+
+    # Assert
+    assert not (tmp_path / ".local/state/otium/pre-otium").exists()
 
 
 def test_link_keeps_darkman_backups_out_of_its_scripts_dir(tmp_path: Path) -> None:
@@ -104,9 +140,7 @@ def test_link_keeps_darkman_backups_out_of_its_scripts_dir(tmp_path: Path) -> No
     _link(tmp_path)
 
     # Assert
-    assert (scripts / "theme").is_symlink()
     assert sorted(p.name for p in scripts.iterdir()) == ["gsettings", "theme"]
-    assert all(p.is_symlink() for p in scripts.iterdir())
     backup = tmp_path / ".local/state/otium/pre-otium/.local/share/darkman/theme"
     assert backup.read_text() == "#!/bin/sh\necho old\n"
 

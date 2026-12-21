@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # OTIUM laptop: packages, fonts, the theme engine, then home/ into $HOME.
 #   ./install.sh        everything (Arch: pacman + yay)
-#   ./install.sh link   only link home/ and render its templates; touches nothing outside $HOME
+#   ./install.sh link   only copy home/ and render its templates; touches nothing outside $HOME
 #   ./install.sh node   only the OpenClaw node service
 set -euo pipefail
 
@@ -36,18 +36,21 @@ engine() {
   uv tool install --force --editable "$DOTFILES/seasons"
 }
 
-# Symlink every file under home/ except *.tmpl; a real file in the way is kept under ~/.local/state/otium/pre-otium (not next to it: darkman runs every file in its scripts dir).
+# Copy every file under home/ except *.tmpl, mode kept; copies, so nothing in $HOME points into the checkout.
+# A real file in the way is kept once under ~/.local/state/otium/pre-otium (not next to it: darkman runs every file in its scripts dir).
 link() {
   local source target backup
   while IFS= read -r -d '' source; do
     target="$HOME/${source#"$DOTFILES/home/"}"
+    backup="$HOME/.local/state/otium/pre-otium/${source#"$DOTFILES/home/"}"
     mkdir -p "$(dirname "$target")"
-    if [[ -e "$target" && ! -L "$target" ]]; then
-      backup="$HOME/.local/state/otium/pre-otium/${source#"$DOTFILES/home/"}"
+    # Reason: an existing backup is the real pre-OTIUM file, and a file equal to ours is our own copy; neither gets backed up
+    if [[ -e "$target" && ! -L "$target" && ! -e "$backup" ]] && ! cmp -s "$source" "$target"; then
       mkdir -p "$(dirname "$backup")"
       mv "$target" "$backup"
     fi
-    ln -sfn "$source" "$target"
+    # Reason: --remove-destination unlinks an old symlink instead of writing through it onto the file it points at
+    cp --remove-destination --preserve=mode "$source" "$target"
   done < <(find "$DOTFILES/home" -type f ! -name '*.tmpl' -print0)
   uv run --quiet --project "$DOTFILES" python "$DOTFILES/otium_home.py"
 }

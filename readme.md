@@ -12,10 +12,12 @@ The OTIUM laptop: i3 on X11, ghostty, zsh, and `theme-apply`, which colors every
 
 ```sh
 git clone git@gitlab.com:otium-hq/dotfiles.git ~/otium-hq/dotfiles
-~/otium-hq/dotfiles/install.sh        # packages, fonts, engine, links, services
-~/otium-hq/dotfiles/install.sh link   # just relink home/ and re-render templates
+~/otium-hq/dotfiles/install.sh        # packages, fonts, engine, home/, services
+~/otium-hq/dotfiles/install.sh link   # just copy home/ again and re-render templates
 ~/otium-hq/dotfiles/install.sh node   # OpenClaw node + CLI, so `openclaw agent --agent engineer` works here
 ```
+
+`install.sh link` copies `home/` into `~` rather than symlinking it, so your config files never point into the checkout. Rerun `./install.sh link` after every pull, and edit `home/` in the repo, never the copies: a rerun overwrites them. A file of your own in the way is moved once to `~/.local/state/otium/pre-otium`.
 
 Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location, git identity, your home server's name, domain and owner) go in `~/.config/otium/cfg.local.yml`; copy `cfg.local.sample.yml`. `install.sh link` renders the seasons engine's own config, `~/.config/seasons/config.toml` (location, enabled targets, wallpapers, optional season pin), from `home/.config/seasons/config.toml.tmpl`. Secrets go in `~/.secrets.env`; `template-secrets.env` lists their names. Your own shell env and aliases go in `~/.zshrc.local`, which `.zshrc` sources; Open Design's agent list goes in `~/.open-design/agents.local.json`.
 
@@ -59,7 +61,7 @@ participant otium_home as "otium_home.py"
 participant HOME as "$HOME"
 
 user -> install.sh: link
-install.sh -> HOME: symlink home/**
+install.sh -> HOME: copy home/**
 install.sh -> otium_home: render
 otium_home -> home: read *.tmpl
 otium_home -> HOME: render with cfg.yml + cfg.local.yml
