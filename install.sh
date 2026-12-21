@@ -2,6 +2,7 @@
 # OTIUM laptop: packages, fonts, the theme engine, then home/ into $HOME.
 #   ./install.sh        everything (Arch: pacman + yay)
 #   ./install.sh link   only copy home/ and render its templates; touches nothing outside $HOME
+#   ./install.sh engine only (re)install theme-apply from seasons/
 #   ./install.sh node   only the OpenClaw node service
 set -euo pipefail
 
@@ -33,7 +34,9 @@ fonts() {
 
 engine() {
   # --force: replaces a theme-apply that some other install put in ~/.local/bin
-  uv tool install --force --editable "$DOTFILES/seasons"
+  # Reason: not --editable, so theme-apply survives the checkout moving; --reinstall-package
+  # because uv otherwise reuses its cached build of seasons until pyproject.toml changes
+  uv tool install --force --reinstall-package seasons "$DOTFILES/seasons"
 }
 
 # Copy every file under home/ except *.tmpl, mode kept; copies, so nothing in $HOME points into the checkout.
@@ -74,7 +77,8 @@ openclaw_node() {
 
 case "${1:-all}" in
   link) link ;;
+  engine) engine ;;
   node) openclaw_node ;;
   all) packages && fonts && engine && link && services && openclaw_node ;;
-  *) echo "usage: $0 [all|link|node]" >&2 && exit 2 ;;
+  *) echo "usage: $0 [all|link|engine|node]" >&2 && exit 2 ;;
 esac
