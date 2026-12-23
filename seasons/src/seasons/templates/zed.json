@@ -1,0 +1,340 @@
+{
+  "$$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+  "name": "OTIUM",
+  "author": "OTIUM",
+  "themes": [
+    {
+      "name": "OTIUM",
+      "appearance": "$mode",
+      "style": {
+        "border": "$border",
+        "border.selected": "$border",
+        "border.disabled": "$border",
+        "scrollbar.thumb.border": "$border",
+        "border.variant": "$bg_hl",
+        "border.focused": "$accent",
+        "text.accent": "$accent",
+        "icon.accent": "$accent",
+        "link_text.hover": "$accent",
+        "panel.focused_border": "$accent",
+        "border.transparent": "#00000000",
+        "ghost_element.background": "#00000000",
+        "ghost_element.disabled": "#00000000",
+        "scrollbar.track.background": "#00000000",
+        "scrollbar.track.border": "#00000000",
+        "background": "$bg_alt",
+        "surface.background": "$bg_alt",
+        "elevated_surface.background": "$bg_alt",
+        "element.background": "$bg_alt",
+        "element.disabled": "$bg_alt",
+        "status_bar.background": "$bg_alt",
+        "title_bar.background": "$bg_alt",
+        "title_bar.inactive_background": "$bg_alt",
+        "tab_bar.background": "$bg_alt",
+        "tab.inactive_background": "$bg_alt",
+        "panel.background": "$bg_alt",
+        "editor.subheader.background": "$bg_alt",
+        "element.hover": "$bg_hl",
+        "ghost_element.hover": "$bg_hl",
+        "editor.highlighted_line.background": "$bg_hl",
+        "element.active": "$sel_bg",
+        "element.selected": "$sel_bg",
+        "ghost_element.active": "$sel_bg",
+        "ghost_element.selected": "$sel_bg",
+        "drop_target.background": "${accent}40",
+        "search.match_background": "${accent}40",
+        "search.active_match_background": "${accent2}66",
+        "text": "$fg",
+        "icon": "$fg",
+        "editor.foreground": "$fg",
+        "editor.active_line_number": "$fg",
+        "editor.hover_line_number": "$fg",
+        "terminal.foreground": "$fg",
+        "text.muted": "$fg_dim",
+        "text.placeholder": "$fg_dim",
+        "text.disabled": "$fg_dim",
+        "icon.muted": "$fg_dim",
+        "icon.disabled": "$fg_dim",
+        "icon.placeholder": "$fg_dim",
+        "editor.line_number": "$fg_dim",
+        "terminal.dim_foreground": "$fg_dim",
+        "toolbar.background": "$bg",
+        "tab.active_background": "$bg",
+        "editor.background": "$bg",
+        "editor.gutter.background": "$bg",
+        "terminal.background": "$bg",
+        "scrollbar.thumb.background": "${fg}40",
+        "scrollbar.thumb.hover_background": "${fg}66",
+        "editor.active_line.background": "${bg_alt}bf",
+        "editor.invisible": "$border",
+        "editor.wrap_guide": "${fg}0d",
+        "editor.active_wrap_guide": "${fg}1a",
+        "editor.document_highlight.read_background": "${accent}1a",
+        "editor.document_highlight.write_background": "${accent}33",
+        "terminal.bright_foreground": "$c15",
+        "terminal.ansi.black": "$c0",
+        "terminal.ansi.dim_black": "$c0",
+        "terminal.ansi.bright_black": "$c8",
+        "terminal.ansi.red": "$c1",
+        "terminal.ansi.dim_red": "$c1",
+        "terminal.ansi.bright_red": "$c9",
+        "terminal.ansi.green": "$c2",
+        "terminal.ansi.dim_green": "$c2",
+        "terminal.ansi.bright_green": "$c10",
+        "terminal.ansi.yellow": "$c3",
+        "terminal.ansi.dim_yellow": "$c3",
+        "terminal.ansi.bright_yellow": "$c11",
+        "terminal.ansi.blue": "$c4",
+        "terminal.ansi.dim_blue": "$c4",
+        "terminal.ansi.bright_blue": "$c12",
+        "terminal.ansi.magenta": "$c5",
+        "terminal.ansi.dim_magenta": "$c5",
+        "terminal.ansi.bright_magenta": "$c13",
+        "terminal.ansi.cyan": "$c6",
+        "terminal.ansi.dim_cyan": "$c6",
+        "terminal.ansi.bright_cyan": "$c14",
+        "terminal.ansi.white": "$c7",
+        "terminal.ansi.dim_white": "$c7",
+        "terminal.ansi.bright_white": "$c15",
+        "version_control.added": "$c2",
+        "version_control.modified": "$c3",
+        "version_control.deleted": "$urgent",
+        "version_control.word_added": "${c2}59",
+        "version_control.word_deleted": "${urgent}59",
+        "version_control.conflict_marker.ours": "${c2}1a",
+        "version_control.conflict_marker.theirs": "${c4}1a",
+        "conflict": "$c3",
+        "conflict.background": "${c3}1a",
+        "conflict.border": "${c3}66",
+        "created": "$c2",
+        "created.background": "${c2}1a",
+        "created.border": "${c2}66",
+        "deleted": "$urgent",
+        "deleted.background": "${urgent}1a",
+        "deleted.border": "${urgent}66",
+        "error": "$urgent",
+        "error.background": "${urgent}1a",
+        "error.border": "${urgent}66",
+        "hidden": "$fg_dim",
+        "hidden.background": "${fg_dim}1a",
+        "hidden.border": "${fg_dim}66",
+        "hint": "$fg_dim",
+        "hint.background": "${fg_dim}1a",
+        "hint.border": "${fg_dim}66",
+        "ignored": "$fg_dim",
+        "ignored.background": "${fg_dim}1a",
+        "ignored.border": "${fg_dim}66",
+        "info": "$c4",
+        "info.background": "${c4}1a",
+        "info.border": "${c4}66",
+        "modified": "$c3",
+        "modified.background": "${c3}1a",
+        "modified.border": "${c3}66",
+        "predictive": "$fg_dim",
+        "predictive.background": "${fg_dim}1a",
+        "predictive.border": "${fg_dim}66",
+        "renamed": "$c4",
+        "renamed.background": "${c4}1a",
+        "renamed.border": "${c4}66",
+        "success": "$c2",
+        "success.background": "${c2}1a",
+        "success.border": "${c2}66",
+        "unreachable": "$fg_dim",
+        "unreachable.background": "${fg_dim}1a",
+        "unreachable.border": "${fg_dim}66",
+        "warning": "$c3",
+        "warning.background": "${c3}1a",
+        "warning.border": "${c3}66",
+        "players": [
+          {
+            "cursor": "$accent",
+            "background": "$accent",
+            "selection": "${accent}3d"
+          },
+          {
+            "cursor": "$accent2",
+            "background": "$accent2",
+            "selection": "${accent2}3d"
+          },
+          {
+            "cursor": "$c5",
+            "background": "$c5",
+            "selection": "${c5}3d"
+          },
+          {
+            "cursor": "$c3",
+            "background": "$c3",
+            "selection": "${c3}3d"
+          },
+          {
+            "cursor": "$c2",
+            "background": "$c2",
+            "selection": "${c2}3d"
+          },
+          {
+            "cursor": "$c1",
+            "background": "$c1",
+            "selection": "${c1}3d"
+          },
+          {
+            "cursor": "$c4",
+            "background": "$c4",
+            "selection": "${c4}3d"
+          },
+          {
+            "cursor": "$c6",
+            "background": "$c6",
+            "selection": "${c6}3d"
+          }
+        ],
+        "syntax": {
+          "embedded": {
+            "color": "$fg"
+          },
+          "namespace": {
+            "color": "$fg"
+          },
+          "primary": {
+            "color": "$fg"
+          },
+          "variable": {
+            "color": "$fg"
+          },
+          "punctuation": {
+            "color": "$fg"
+          },
+          "punctuation.bracket": {
+            "color": "$fg"
+          },
+          "punctuation.delimiter": {
+            "color": "$fg"
+          },
+          "comment": {
+            "color": "$fg_dim",
+            "font_style": "italic"
+          },
+          "comment.doc": {
+            "color": "$fg_dim",
+            "font_style": "italic"
+          },
+          "hint": {
+            "color": "$fg_dim"
+          },
+          "predictive": {
+            "color": "$fg_dim",
+            "font_style": "italic"
+          },
+          "keyword": {
+            "color": "$c5"
+          },
+          "preproc": {
+            "color": "$c5"
+          },
+          "string": {
+            "color": "$c2"
+          },
+          "text.literal": {
+            "color": "$c2"
+          },
+          "diff.plus": {
+            "color": "$c2"
+          },
+          "type": {
+            "color": "$c6"
+          },
+          "enum": {
+            "color": "$c6"
+          },
+          "operator": {
+            "color": "$c6"
+          },
+          "link_uri": {
+            "color": "$c6"
+          },
+          "function": {
+            "color": "$c4"
+          },
+          "constructor": {
+            "color": "$c4"
+          },
+          "variant": {
+            "color": "$c4"
+          },
+          "tag": {
+            "color": "$c4"
+          },
+          "attribute": {
+            "color": "$c4"
+          },
+          "label": {
+            "color": "$c4"
+          },
+          "link_text": {
+            "color": "$c4",
+            "font_style": "italic"
+          },
+          "number": {
+            "color": "$c3"
+          },
+          "boolean": {
+            "color": "$c3"
+          },
+          "constant": {
+            "color": "$c3"
+          },
+          "selector": {
+            "color": "$c3"
+          },
+          "string.escape": {
+            "color": "$c3"
+          },
+          "string.regex": {
+            "color": "$c3"
+          },
+          "string.special": {
+            "color": "$c3"
+          },
+          "string.special.symbol": {
+            "color": "$c3"
+          },
+          "variable.special": {
+            "color": "$c3"
+          },
+          "property": {
+            "color": "$c1"
+          },
+          "punctuation.special": {
+            "color": "$c1"
+          },
+          "punctuation.list_marker": {
+            "color": "$c1"
+          },
+          "punctuation.markup": {
+            "color": "$c1"
+          },
+          "diff.minus": {
+            "color": "$c1"
+          },
+          "title": {
+            "color": "$accent",
+            "font_weight": 700
+          },
+          "emphasis": {
+            "color": "$accent",
+            "font_style": "italic"
+          },
+          "emphasis.strong": {
+            "color": "$accent",
+            "font_weight": 700
+          },
+          "selector.pseudo": {
+            "color": "$accent"
+          },
+          "variable.parameter": {
+            "color": "$fg"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -39,3 +39,4 @@ Each one writes only its own file or a marked block:
 | chromium | a theme folder and `~/.config/chromium-flags.conf` |
 | claude | the `theme` key in an existing `~/.claude/settings.json` |
 | qutebrowser | `~/.config/qutebrowser/season.py`; source it from your `config.py` |
+| zed | `~/.config/zed/themes/otium.json`, and `global_settings.json` if it's missing; a `theme` in your own `settings.json` wins |

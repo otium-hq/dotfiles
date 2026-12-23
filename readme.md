@@ -33,7 +33,7 @@ rectangle engine as "theme-apply" {
     rectangle mode
     collections palettes
 }
-collections targets as "ghostty · rofi · i3lock · claude · qutebrowser · firefox · chromium"
+collections targets as "ghostty · rofi · i3lock · claude · qutebrowser · zed · firefox · chromium"
 rectangle feh
 
 config -d-> engine: location · targets · pin

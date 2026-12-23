@@ -16,7 +16,7 @@ SAMPLE = Path(__file__).with_name("config.sample.toml")
 PATH = Path.home() / ".config/seasons/config.toml"
 
 type Target = Literal[
-    "ghostty", "rofi", "i3lock", "firefox", "chromium", "claude", "qutebrowser"
+    "ghostty", "rofi", "i3lock", "firefox", "chromium", "claude", "qutebrowser", "zed"
 ]
 
 # Reason: each target writes only its own file or marked block, so any subset is safe to enable
@@ -28,6 +28,7 @@ TARGETS: dict[Target, Callable[[Theme, Path], None]] = {
     "chromium": browsers.apply_chromium,
     "claude": targets.apply_claude,
     "qutebrowser": targets.apply_qutebrowser,
+    "zed": targets.apply_zed,
 }
 
 

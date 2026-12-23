@@ -1,4 +1,4 @@
-"""Theme targets outside the browsers: terminal, launcher, lock screen, Claude Code, qutebrowser."""
+"""Theme targets outside the browsers: terminal, launcher, lock screen, Claude Code, qutebrowser, Zed."""
 
 import json
 import os
@@ -120,3 +120,15 @@ def apply_qutebrowser(theme: Theme, home: Path) -> None:
         subprocess.run(
             ["qutebrowser", ":config-source"], capture_output=True, check=False
         )
+
+
+def apply_zed(theme: Theme, home: Path) -> None:
+    """Rewrite the one OTIUM theme; a running Zed reloads it by itself."""
+    config = home / ".config/zed"
+    write_in_place(
+        config / "themes/otium.json", render(TEMPLATES / "zed.json", theme.values())
+    )
+    # Reason: Zed layers settings.json over this file, so the user's own theme still wins.
+    settings = config / "global_settings.json"
+    if not settings.exists():
+        write_in_place(settings, '{"theme": "OTIUM"}\n')

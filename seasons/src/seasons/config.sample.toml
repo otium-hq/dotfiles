@@ -1,7 +1,7 @@
 # seasons config: copy to ~/.config/seasons/config.toml and edit.
 
 # Apps to theme. Each writes only its own file or a marked block; drop any you don't use.
-targets = ["ghostty", "rofi", "i3lock", "firefox", "chromium", "claude", "qutebrowser"]
+targets = ["ghostty", "rofi", "i3lock", "firefox", "chromium", "claude", "qutebrowser", "zed"]
 
 # Pin a season (spring | summer | fall | winter); leave it out to follow the date.
 # season = "winter"
