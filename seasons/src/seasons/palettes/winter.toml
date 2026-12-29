@@ -36,8 +36,8 @@ c16 = "#88c0d0"
 c17 = "#5e81ac"
 
 [light]  # Polar — nord hues on snow
-bg      = "#d8dee9"
-bg_alt  = "#e5e9f0"
+bg      = "#ffffff"  # white page for contrast; Polar's own #d8dee9 moves to the bars
+bg_alt  = "#d8dee9"  # nord4: title, tab and status bars, panels
 bg_hl   = "#eceff4"
 border  = "#aeb3bb"
 fg      = "#2e3440"  # nord0

@@ -10,7 +10,7 @@ from seasons.theme import Theme
 
 
 @pytest.mark.parametrize(
-    ("mode", "background"), [(Mode.DARK, "#2e3440"), (Mode.LIGHT, "#d8dee9")]
+    ("mode", "background"), [(Mode.DARK, "#2e3440"), (Mode.LIGHT, "#ffffff")]
 )
 def test_apply_zed_follows_the_mode_under_one_name(
     tmp_path: Path, mode: Mode, background: str
@@ -31,6 +31,26 @@ def test_apply_zed_follows_the_mode_under_one_name(
         json.loads((config / "global_settings.json").read_text())["theme"]
         == theme["name"]
     )
+
+
+def test_apply_zed_polar_has_a_white_editor_between_blue_bars(tmp_path: Path) -> None:
+    """Polar's editor is white for contrast; the title and status bars carry the blue."""
+    # Arrange
+    polar = Theme(
+        season=Season.WINTER, mode=Mode.LIGHT, palette=load_palette(Season.WINTER)
+    )
+
+    # Act
+    apply_zed(polar, tmp_path)
+
+    # Assert
+    [theme] = json.loads((tmp_path / ".config/zed/themes/otium.json").read_text())[
+        "themes"
+    ]
+    style = theme["style"]
+    assert style["editor.background"] == "#ffffff"
+    assert style["title_bar.background"] == "#d8dee9"
+    assert style["status_bar.background"] == "#d8dee9"
 
 
 def test_apply_zed_leaves_existing_global_settings_alone(tmp_path: Path) -> None:

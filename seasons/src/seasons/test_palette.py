@@ -35,7 +35,7 @@ def test_fall_and_winter_carry_their_own_palettes() -> None:
     assert _colors(Season.FALL, Mode.DARK).bg == "#1f1f28"  # Kanagawa Wave
     assert _colors(Season.FALL, Mode.LIGHT).bg == "#f7f5ee"  # Kanagawa Lotus
     assert _colors(Season.WINTER, Mode.DARK).bg == "#2e3440"  # Nord
-    assert _colors(Season.WINTER, Mode.LIGHT).bg == "#d8dee9"  # Polar
+    assert _colors(Season.WINTER, Mode.LIGHT).bg == "#ffffff"  # Polar, on white
 
 
 def test_body_text_passes_wcag_aa() -> None:

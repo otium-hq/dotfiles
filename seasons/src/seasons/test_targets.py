@@ -39,7 +39,7 @@ def test_apply_ghostty_writes_paper_background(
     apply_ghostty(winter_light, tmp_path)
 
     # Assert
-    assert "background = #d8dee9" in path.read_text()
+    assert "background = #ffffff" in path.read_text()
     assert "palette = 16=#" in path.read_text()
 
 
@@ -121,7 +121,7 @@ def test_apply_lock_writes_bare_hex(tmp_path: Path, winter_light: Theme) -> None
     apply_lock(winter_light, tmp_path)
 
     # Assert
-    assert path.read_text() == "d8dee9\n"
+    assert path.read_text() == "ffffff\n"
 
 
 def test_apply_claude_sets_ansi_theme_and_keeps_other_settings(

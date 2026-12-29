@@ -30,7 +30,7 @@ def test_apply_firefox_themes_dev_edition_profiles_only(
 
     # Assert
     assert (
-        "#d8dee9"
+        "#ffffff"
         in (profiles / "abc.dev-edition-default/chrome/userChrome.css").read_text()
     )
     assert (
@@ -52,7 +52,7 @@ def test_apply_chromium_writes_theme_and_flags(
 
     # Assert
     manifest = json.loads((folder / "manifest.json").read_text())
-    assert manifest["theme"]["colors"]["omnibox_background"] == [216, 222, 233]
+    assert manifest["theme"]["colors"]["omnibox_background"] == [255, 255, 255]
     assert (
         f"--load-extension={folder}"
         in (tmp_path / ".config/chromium-flags.conf").read_text().splitlines()
