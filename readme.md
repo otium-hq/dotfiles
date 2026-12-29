@@ -24,25 +24,26 @@ Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location,
 
 ## Diagrams
 
-```plantuml
-rectangle config as "seasons/config.toml"
-rectangle darkman
-rectangle timer as "theme-wallpaper.timer"
-rectangle engine as "theme-apply" {
-    rectangle season
-    rectangle mode
-    collections palettes
-}
-collections targets as "ghostty · rofi · i3lock · claude · qutebrowser · zed · firefox · chromium"
-rectangle feh
+```mermaid
+flowchart TD
+    config["seasons/config.toml"]
+    timer["theme-wallpaper.timer"]
+    targets["ghostty · rofi · i3lock · claude · zed · firefox · chromium"]
 
-config -d-> engine: location · targets · pin
-darkman -d-> mode: hook
-timer -d-> engine: every 10 min
-season -r-> palettes
-mode -r-> palettes
-palettes -d-> targets: templates
-engine -d-> feh: sun-synced frame
+    subgraph engine ["theme-apply"]
+        season
+        mode
+        palettes
+    end
+
+    config -- location · targets · pin --> engine
+    timer -- every 10 min --> engine
+    darkman -- hook --> mode
+
+    season --> palettes
+    mode --> palettes
+    palettes -- templates --> targets
+    engine -- sun-synced frame --> feh
 ```
 
 | | paper, ink, ANSI, urgent | accent · accent2 |
@@ -54,16 +55,17 @@ engine -d-> feh: sun-synced frame
 
 ### Install
 
-```plantuml
-actor user
-participant install.sh
-participant home as "home/"
-participant otium_home as "otium_home.py"
-participant HOME as "$HOME"
+```mermaid
+sequenceDiagram
+    actor user
+    participant install.sh
+    participant home as home/
+    participant otium_home as otium_home.py
+    participant HOME as $HOME
 
-user -> install.sh: link
-install.sh -> HOME: copy home/**
-install.sh -> otium_home: render
-otium_home -> home: read *.tmpl
-otium_home -> HOME: render with cfg.yml + cfg.local.yml
+    user ->> install.sh: link
+    install.sh ->> HOME: copy home/**
+    install.sh ->> otium_home: render
+    otium_home ->> home: read *.tmpl
+    otium_home ->> HOME: render with cfg.yml + cfg.local.yml
 ```
