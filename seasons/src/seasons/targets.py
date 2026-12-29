@@ -1,4 +1,4 @@
-"""Theme targets outside the browsers: terminal, launcher, lock screen, Claude Code, qutebrowser, Zed."""
+"""Theme targets outside the browsers: terminal, launcher, lock screen, Claude Code, Zed."""
 
 import json
 import os
@@ -101,25 +101,6 @@ def apply_claude(theme: Theme, home: Path) -> None:
     except BaseException:
         os.unlink(tmp)
         raise
-
-
-def write_qutebrowser(theme: Theme, home: Path) -> None:
-    """Write season.py; config.py (linked from home/) sources it."""
-    path = home / ".config/qutebrowser/season.py"
-    write_in_place(path, render(TEMPLATES / "qutebrowser.py", theme.values()))
-
-
-def apply_qutebrowser(theme: Theme, home: Path) -> None:
-    """Write season.py and re-source it in a running qutebrowser."""
-    write_qutebrowser(theme, home)
-    # Reason: with no qutebrowser running, `qutebrowser :config-source` would open a window.
-    running = subprocess.run(
-        ["pgrep", "-x", "qutebrowser"], capture_output=True, check=False
-    )
-    if running.returncode == 0:
-        subprocess.run(
-            ["qutebrowser", ":config-source"], capture_output=True, check=False
-        )
 
 
 def apply_zed(theme: Theme, home: Path) -> None:

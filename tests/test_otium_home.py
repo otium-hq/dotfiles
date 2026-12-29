@@ -12,11 +12,6 @@ CONFIG = Config(
     fonts={"display": "D", "ui": "U", "mono": "M", "emoji": "E"},
     git={"name": "n", "email": "e@x"},
     openclaw={"version": "1", "gateway": "g"},
-    jellyfin={
-        "server": "https://jellyfin.example.com",
-        "userid": "u",
-        "deviceid": "abcdef0",
-    },
     home={"name": "h", "domain": "h.example", "owner": "o"},
 )
 
@@ -35,7 +30,6 @@ def test_load_config_merges_local_over_repo() -> None:
     assert config.location.lat == 51.5
     assert config.openclaw.version == "2026.12.1"
     assert config.openclaw.gateway == "openclaw.example.com"
-    assert config.jellyfin.server == "https://jellyfin.example.com"
     assert config.home.domain == "example.com"
 
 
@@ -92,16 +86,16 @@ def test_render_home_fills_config_and_secret_values(
     """Render home fills config values and reads secrets from the environment."""
     # Arrange
     source, home = tmp_path / "repo", tmp_path / "home"
-    (source / ".config/jftui").mkdir(parents=True)
-    (source / ".config/jftui/settings.tmpl").write_text(
-        "server=$jellyfin_server\ntoken=$JELLYFIN_TOKEN\n"
+    (source / ".config/app").mkdir(parents=True)
+    (source / ".config/app/settings.tmpl").write_text(
+        "server=https://$home_domain\ntoken=$APP_TOKEN\n"
     )
-    monkeypatch.setenv("JELLYFIN_TOKEN", "secret")
+    monkeypatch.setenv("APP_TOKEN", "secret")
 
     # Act
     render_home(CONFIG, source, home)
 
     # Assert
     assert (
-        home / ".config/jftui/settings"
-    ).read_text() == "server=https://jellyfin.example.com\ntoken=secret\n"
+        home / ".config/app/settings"
+    ).read_text() == "server=https://h.example\ntoken=secret\n"

@@ -25,17 +25,6 @@ source "$ZSH/oh-my-zsh.sh"
 
 alias play='setsid -f mpv --no-terminal'
 
-# Preview a markdown file (PlantUML rendered) in qutebrowser via markdown-proxy.
-mp() {
-  local f=${1:a}
-  [[ -f $f ]] || { echo "usage: mp FILE.md" >&2; return 2 }
-  if ! curl -s -o /dev/null http://127.0.0.1:9080/; then
-    setsid -f ~/go/bin/markdown-proxy -plantuml-server http://127.0.0.1:8123/plantuml >/dev/null 2>&1
-    sleep 0.5
-  fi
-  setsid -f qutebrowser --target window "http://127.0.0.1:9080/local$f" >/dev/null 2>&1
-}
-
 [[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh
 
 autoload -U +X bashcompinit && bashcompinit

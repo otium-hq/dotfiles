@@ -11,7 +11,3 @@ home:       # the home server: every service at <service>.<domain>, one owner ac
   name: engine
   domain: example.com
   owner: ada
-jellyfin:   # terminal clients (jftui, jellyfin-mpv-shim); deviceid is up to 7 chars
-  server: https://jellyfin.example.com
-  userid: "00000000000000000000000000000000"
-  deviceid: "abc1234"

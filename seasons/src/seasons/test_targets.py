@@ -13,7 +13,6 @@ from seasons.targets import (
     apply_rofi,
     replace_block,
     write_in_place,
-    write_qutebrowser,
 )
 from seasons.theme import Theme
 from seasons.almanac import Mode, Season
@@ -236,17 +235,3 @@ def test_write_in_place_skips_unchanged_text(tmp_path: Path) -> None:
 
     # Assert
     assert path.stat().st_mtime_ns == before
-
-
-def test_write_qutebrowser_renders_season_py(
-    tmp_path: Path, winter_light: Theme
-) -> None:
-    """Write qutebrowser renders season.py with the active colors."""
-    # Arrange
-    path = tmp_path / ".config/qutebrowser/season.py"
-
-    # Act
-    write_qutebrowser(winter_light, tmp_path)
-
-    # Assert
-    assert 'preferred_color_scheme = "light"' in path.read_text()

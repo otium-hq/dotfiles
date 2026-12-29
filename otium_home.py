@@ -36,14 +36,6 @@ class OpenClaw(BaseModel):
     gateway: str
 
 
-class Jellyfin(BaseModel):
-    """Jellyfin login for the terminal clients: server, account, and a stable device id."""
-
-    server: str
-    userid: str
-    deviceid: str
-
-
 class Home(BaseModel):
     """The owner's home server: every service at <service>.<domain>, with one owner account in each."""
 
@@ -57,7 +49,6 @@ class Config(BaseModel):  # noqa: D101
     fonts: Fonts
     git: Git
     openclaw: OpenClaw
-    jellyfin: Jellyfin
     home: Home
 
 
@@ -89,9 +80,6 @@ def template_values(config: Config) -> dict[str, str]:
     values = {key: str(value) for key, value in config.location.model_dump().items()}
     values |= {f"git_{key}": value for key, value in config.git.model_dump().items()}
     values |= {f"font_{key}": value for key, value in config.fonts.model_dump().items()}
-    values |= {
-        f"jellyfin_{key}": value for key, value in config.jellyfin.model_dump().items()
-    }
     values |= {f"home_{key}": value for key, value in config.home.model_dump().items()}
     return values
 
