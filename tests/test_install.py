@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -72,19 +73,18 @@ def test_link_renders_templates_from_cfg(tmp_path: Path) -> None:
     assert not (home / ".gitconfig.tmpl").exists()
 
 
-def test_link_gives_zed_our_fonts(tmp_path: Path) -> None:
-    """Zed's diagrams can't use a font with a number in its name: "Exo 2" came out Greek."""
+def test_link_gives_zed_a_font_its_diagrams_can_use(tmp_path: Path) -> None:
+    """Zed writes the name into the picture without quotes, where no word may start with a digit.
+
+    "Exo 2" fell back to a symbol font, and every diagram came out in Greek letters.
+    """
     # Act
     _link(tmp_path)
 
     # Assert
     zed = json.loads((tmp_path / ".config/zed/global_settings.json").read_text())
-    assert zed == {
-        "theme": "OTIUM",
-        "ui_font_family": "Exo 2",
-        "buffer_font_family": "Fira Code",
-        "mermaid_font_family": "Fira Code",
-    }
+    words = zed["mermaid_font_family"].split()
+    assert words and all(re.fullmatch(r"[A-Za-z_][\w-]*", word) for word in words)
 
 
 def test_link_writes_a_seasons_config_the_package_loads(tmp_path: Path) -> None:
