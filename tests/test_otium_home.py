@@ -80,6 +80,26 @@ def test_render_home_replaces_a_symlink_at_the_target(tmp_path: Path) -> None:
     assert not linked.exists()
 
 
+def test_render_home_keeps_a_real_file_in_the_way(tmp_path: Path) -> None:
+    """Render home keeps a file of the user's own once before writing over it; a rerun never overwrites that copy."""
+    # Arrange
+    source, home = tmp_path / "repo", tmp_path / "home"
+    source.mkdir()
+    (source / ".gitconfig.tmpl").write_text("lat: $lat\n")
+    home.mkdir()
+    (home / ".gitconfig").write_text("[user]\n  name = mine\n")
+    render_home(CONFIG, source, home)
+    (home / ".gitconfig").write_text("an older OTIUM render\n")
+
+    # Act
+    render_home(CONFIG, source, home)
+
+    # Assert
+    backup = home / ".local/state/otium/pre-otium/.gitconfig"
+    assert backup.read_text() == "[user]\n  name = mine\n"
+    assert (home / ".gitconfig").read_text() == "lat: 1.5\n"
+
+
 def test_render_home_fills_config_and_secret_values(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

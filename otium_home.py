@@ -5,6 +5,7 @@ python otium_home.py openclaw   print the OpenClaw CLI version and gateway host 
 """
 
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,6 +16,8 @@ from seasons.targets import render, write_in_place
 
 REPO = Path(__file__).resolve().parent
 SUFFIX = ".tmpl"
+# Where a file of the user's own is kept, the same folder install.sh link uses
+BACKUP = Path(".local/state/otium/pre-otium")
 
 
 class Fonts(BaseModel):  # noqa: D101
@@ -85,15 +88,22 @@ def template_values(config: Config) -> dict[str, str]:
 
 
 def render_home(config: Config, source: Path, home: Path) -> None:
-    """Write every `source/**/*.tmpl` to the same relative path under `home`, minus the suffix."""
+    """Write every `source/**/*.tmpl` to the same relative path under `home`, minus the suffix; a file of the
+    user's own there is kept once under `home/BACKUP`."""
     # Reason: secrets stay in the environment (template-secrets.env names them); config values win
     values = {**os.environ, **template_values(config)}
     for template in source.rglob(f"*{SUFFIX}"):
-        target = home / template.relative_to(source).with_suffix("")
+        relative = template.relative_to(source).with_suffix("")
+        target, backup = home / relative, home / BACKUP / relative
+        text = render(template, values)
         # Reason: writing through a symlink here would change the file it points at, such as the repo's copy
         if target.is_symlink():
             target.unlink()
-        write_in_place(target, render(template, values))
+        # Reason: an existing backup is the real pre-OTIUM file. Copied, not moved: the theme watcher holds the inode
+        if target.exists() and not backup.exists() and target.read_text() != text:
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, backup)
+        write_in_place(target, text)
 
 
 def main() -> None:

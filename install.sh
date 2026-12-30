@@ -89,6 +89,7 @@ case "${1:-all}" in
   engine) engine ;;
   node) openclaw_node ;;
   fingerprint) fingerprint ;;
-  all) packages && fonts && engine && link && services && openclaw_node ;;
+  # Reason: ; not &&, since bash ignores set -e inside a function called on the left of &&
+  all) packages; fonts; engine; link; services; openclaw_node ;;
   *) echo "usage: $0 [all|link|engine|node|fingerprint]" >&2 && exit 2 ;;
 esac
