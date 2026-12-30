@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -69,6 +70,21 @@ def test_link_renders_templates_from_cfg(tmp_path: Path) -> None:
     assert not gitconfig.is_symlink()
     assert "name = Ada Lovelace" in gitconfig.read_text()
     assert not (home / ".gitconfig.tmpl").exists()
+
+
+def test_link_gives_zed_our_fonts(tmp_path: Path) -> None:
+    """Zed's diagrams can't use a font with a number in its name: "Exo 2" came out Greek."""
+    # Act
+    _link(tmp_path)
+
+    # Assert
+    zed = json.loads((tmp_path / ".config/zed/global_settings.json").read_text())
+    assert zed == {
+        "theme": "OTIUM",
+        "ui_font_family": "Exo 2",
+        "buffer_font_family": "Fira Code",
+        "mermaid_font_family": "Fira Code",
+    }
 
 
 def test_link_writes_a_seasons_config_the_package_loads(tmp_path: Path) -> None:
