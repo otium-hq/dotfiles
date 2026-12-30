@@ -31,7 +31,7 @@ dev = [
 depcheck = { cmd = "deptry .", cwd = "seasons" }
 format = "black ."
 lint = "ruff check"
-shellcheck = "bash -c 'shellcheck install.sh home/.local/bin/* home/.local/share/darkman/*'"
+shellcheck = "bash -c 'shellcheck install.sh home/.local/bin/* home/.local/share/darkman/* fingerprint/* tests/*.sh'"
 typecheck = "ty check"
 audit-src = "bandit -r seasons otium_home.py -x seasons/.venv -s B101,B404,B603,B607"
 audit-packages = "pip-audit"

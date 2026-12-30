@@ -4,6 +4,7 @@
 #   ./install.sh link   only copy home/ and render its templates; touches nothing outside $HOME
 #   ./install.sh engine only (re)install theme-apply from seasons/
 #   ./install.sh node   only the OpenClaw node service
+#   ./install.sh fingerprint  opt-in: sudo and the screen lock take a finger (fingerprint/), then enroll one
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
@@ -75,10 +76,19 @@ openclaw_node() {
   openclaw config set gateway.remote.url "wss://$gateway"
 }
 
+# Opt-in, never part of all: changes /etc/pam.d/sudo. Undo: sudo cp /usr/local/lib/otium/sudo.pre-otium /etc/pam.d/sudo
+fingerprint() {
+  sudo pacman -S --needed --noconfirm fprintd
+  sudo bash "$DOTFILES/fingerprint/sudo-pam.sh"
+  # Reason: as root, so fprintd's enroll check needs no polkit agent in this terminal
+  grep -q '^ - #' <<< "$(fprintd-list "$USER")" || sudo fprintd-enroll "$USER"
+}
+
 case "${1:-all}" in
   link) link ;;
   engine) engine ;;
   node) openclaw_node ;;
+  fingerprint) fingerprint ;;
   all) packages && fonts && engine && link && services && openclaw_node ;;
-  *) echo "usage: $0 [all|link|engine|node]" >&2 && exit 2 ;;
+  *) echo "usage: $0 [all|link|engine|node|fingerprint]" >&2 && exit 2 ;;
 esac

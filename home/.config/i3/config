@@ -8,8 +8,8 @@ exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHO
 # Titles are hidden; this only reaches i3's own messages. "sans" is Exo 2 via fontconfig.
 font pango:sans 8
 
-# Lock before suspend, on the season's paper color.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- sh -c 'exec i3lock --nofork -c "$(cat ~/.cache/theme/lock-color)"'
+# Lock before suspend, on the season's paper color; a finger on the reader also unlocks, once fprintd has prints.
+exec --no-startup-id xss-lock --transfer-sleep-lock -- ~/.local/bin/otium-lock
 exec --no-startup-id nm-applet
 exec --no-startup-id xmodmap ~/.Xmodmap
 exec --no-startup-id redshift

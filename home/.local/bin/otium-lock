@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# The screen lock xss-lock starts (i3/config): i3lock in the season's paper color. Once fprintd has this user's
+# prints, a finger on the reader unlocks it too; the password always works.
+command -v i3lock > /dev/null || exit 127
+color=$(cat ~/.cache/theme/lock-color 2> /dev/null)
+i3lock --nofork ${color:+-c "$color"} &
+lock=$!
+# Reason: xss-lock TERMs this script on a forced unlock (loginctl unlock-session); i3lock and the watcher go with it
+trap 'kill "$lock" ${watcher:+"$watcher"} 2> /dev/null' TERM
+# Reason: xss-lock holds suspend off until the lock is up; i3lock closes its copy of this descriptor, and neither
+# this script nor the watcher may keep one open
+[[ -n ${XSS_SLEEP_LOCK_FD:-} ]] && eval "exec $XSS_SLEEP_LOCK_FD>&-"
+
+if fprintd-list "$USER" 2> /dev/null | grep -q '^ - #'; then
+  (
+    log=$(mktemp)
+    trap 'kill ${verify:+"$verify"} ${pause:+"$pause"} 2> /dev/null; rm -f "$log"; exit' TERM
+    while kill -0 "$lock" 2> /dev/null; do
+      fprintd-verify > "$log" 2>&1 &
+      verify=$!
+      # Reason: only this script's own i3lock ends, by its process id
+      if wait "$verify"; then kill "$lock"; break; fi
+      # Reason: a wrong finger tries again at once; anything else (a reader run hot, sleep, fprintd gone) after a
+      # pause, so a broken reader stays quiet and a working one comes back by itself
+      if ! grep -q verify-no-match "$log"; then
+        sleep 2 &
+        pause=$!
+        wait "$pause"
+      fi
+    done
+    rm -f "$log"
+  ) &
+  watcher=$!
+fi
+wait "$lock"
+[[ -z ${watcher:-} ]] || kill "$watcher" 2> /dev/null

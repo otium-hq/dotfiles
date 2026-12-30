@@ -1,0 +1,11 @@
+#!/bin/sh
+# For sudo's PAM: exit 0 when someone can put a finger on the reader: sudo runs in a terminal and no laptop lid is
+# closed. sudo sets PAM_TTY only with a terminal, so cron, services and scripts without one go straight to the password.
+# Reason: shell builtins only, because pam_exec runs this without a PATH
+[ -n "${PAM_TTY:-}" ] || exit 1
+for file in /proc/acpi/button/lid/*/state; do
+  [ -e "$file" ] || continue
+  read -r _ state < "$file"
+  [ "$state" = closed ] && exit 1
+done
+exit 0

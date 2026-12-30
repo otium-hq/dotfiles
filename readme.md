@@ -22,6 +22,10 @@ git clone git@gitlab.com:otium-hq/dotfiles.git ~/otium-hq/dotfiles
 
 Product defaults live in `cfg.yml` (fonts, OpenClaw). Your own values (location, git identity, your home server's name, domain and owner) go in `~/.config/otium/cfg.local.yml`; copy `cfg.local.sample.yml`. `install.sh link` renders the seasons engine's own config, `~/.config/seasons/config.toml` (location, enabled targets, wallpapers, optional season pin), from `home/.config/seasons/config.toml.tmpl`. Secrets go in `~/.secrets.env`; `template-secrets.env` lists their names. Your own shell env and aliases go in `~/.zshrc.local`, which `.zshrc` sources; Open Design's agent list goes in `~/.open-design/agents.local.json`.
 
+### Fingerprint (opt-in)
+
+`./install.sh fingerprint` installs fprintd, puts the reader ahead of sudo's password and enrolls a finger. sudo then waits up to 5 s for a finger, then asks for the password as before. Type the password only once its prompt shows (sudo throws away anything typed earlier), or press Ctrl-C to skip the finger. It asks for a finger only in a terminal, so cron, services and scripts go straight to the password, and it skips the finger when the lid is closed, over ssh, and for anyone with no finger enrolled. The screen lock (`otium-lock`) also opens with an enrolled finger. To undo: `sudo cp /usr/local/lib/otium/sudo.pre-otium /etc/pam.d/sudo`. `tests/fingerprint.nix` checks all of this in a VM, with the laptop's own PAM files.
+
 ## Diagrams
 
 ```mermaid
