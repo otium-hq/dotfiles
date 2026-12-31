@@ -10,11 +10,11 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 FONTS_URL="https://github.com/google/fonts/raw/main/ofl"
 PACKAGES=(
-  i3lock xss-lock picom ghostty rofi rofi-emoji feh redshift darkman xorg-xrandr xorg-xev
+  i3-wm i3lock xss-lock picom ghostty rofi rofi-emoji feh redshift darkman xorg-xrandr xorg-xev
   network-manager-applet zsh tmux vim gomuks jellyfin-mpv-shim mpv-shim-default-shaders git uv libheif imagemagick
   firefox-developer-edition chromium zed khal vdirsyncer khard
 )
-AUR_PACKAGES=(i3-gaps-rounded-git ttf-twemoji iamb-bin jfsh)
+AUR_PACKAGES=(ttf-twemoji iamb-bin jfsh)
 
 packages() {
   sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"

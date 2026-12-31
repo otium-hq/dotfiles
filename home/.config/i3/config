@@ -101,10 +101,9 @@ bindsym $mod+Ctrl+Up resize grow height 1 px or 1 ppt
 bindsym $mod+Ctrl+Down resize shrink height 1 px or 1 ppt
 bindsym $mod+Ctrl+Left resize grow width 1 px or 1 ppt
 
-# look: soft corners, no borders
+# look: no borders; picom rounds the corners
 gaps inner 10
 for_window [class=^.*] border pixel 0
-border_radius 15
 
 # hardware keys
 bindsym XF86MonBrightnessUp exec --no-startup-id sudo xbacklight -inc 20
